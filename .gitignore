@@ -1,0 +1,24 @@
+# macOS / Windows
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs, env and dependencies
+*.log
+.env
+.env.*
+node_modules/
+
+# Source / original files that shouldn't be published
+original-audio/
+*.psd
+*.ai
+*.pdf
+*-original.*

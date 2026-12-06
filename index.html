@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadir &amp; Afroz — Wedding Invitation</title>
+<meta name="description" content="You are cordially invited to the wedding celebrations of Md. Badiuddin Nadir Siddique &amp; Afroz Yasmin — Nikah 24th December 2026, Dawat-e-Walima 27th December 2026, Kolkata.">
+<meta name="theme-color" content="#0f4c3a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nadir &amp; Afroz — Wedding Invitation">
+<meta property="og:description" content="You are cordially invited! Nikah 24th December · Dawat-e-Walima 27th December 2026 · Kolkata.">
+<meta property="og:image" content="monogram.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Nadir &amp; Afroz — Wedding Invitation">
+<meta name="twitter:image" content="monogram.png">
+<link rel="icon" type="image/png" href="monogram.png">
+<link rel="apple-touch-icon" href="monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<div id="progress" aria-hidden="true"></div>
+
+<canvas id="sparkle" aria-hidden="true"></canvas>
+
+<!-- Sliding-door intro -->
+<div id="intro">
+  <div class="door door-l"></div>
+  <div class="door door-r"></div>
+  <div class="intro-center">
+    <button class="medallion" id="openBtn" aria-label="Open invitation">
+      <img id="introMono" src="monogram.png" alt="N and A monogram">
+    </button>
+    <p class="intro-names script" id="introNames"></p>
+    <p class="intro-tap" data-i18n="tap">Tap to open</p>
+  </div>
+</div>
+
+<!-- Top bar -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#hero"><img id="brandImg" src="monogram.png" alt=""><span id="brandName"></span></a>
+  <nav class="links" id="navLinks">
+    <a href="#invitation" data-i18n="nav_invitation">Invitation</a>
+    <a href="#programme" data-i18n="nav_programme">Programme</a>
+    <a href="#venues" data-i18n="nav_venues">Venues</a>
+    <a href="#wishes" data-i18n="nav_wishes">Wishes</a>
+  </nav>
+  <button class="pill-btn" id="langBtn" type="button"><span id="langLabel">اردو</span></button>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="sun-glow"></div>
+  <div class="hero-pattern"></div>
+  <div class="birds" id="birds" aria-hidden="true"></div>
+  <div class="arch reveal">
+    <div class="arch-inner">
+      <p class="guest-greet" id="guestGreet" hidden></p>
+      <img class="bismillah" id="bismillah" src="bismillah.png" alt="Bismillah ir-Rahman ir-Rahim">
+      <p class="bismillah-en" id="bismillahEn"></p>
+      <p class="hero-line" id="heroLine" data-i18n="hero_line"></p>
+      <h1 class="hero-names script"><span id="heroFirst"></span><span class="amp">&amp;</span><span id="heroSecond"></span></h1>
+      <div class="ornament" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p class="hero-date" id="heroDate"></p>
+      <p class="hero-tag" id="heroTag"></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#invitation" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- INVITATION -->
+<section id="invitation" class="paper">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal" data-i18n="eb_invitation">Join Us</p>
+    <h2 class="title reveal" data-i18n="t_invitation">You Are Warmly Invited</h2>
+    <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="invite-card reveal">
+      <p class="host"><strong id="hostName"></strong><span id="hostRel"></span></p>
+      <p id="invIntro"></p>
+      <p class="person script" id="groomFull"></p>
+      <p class="with">with</p>
+      <p class="person script" id="brideFull"></p>
+      <p class="family" id="brideFamily"></p>
+      <p class="insha" id="invOutro"></p>
+    </div>
+  </div>
+</section>
+
+<!-- SURPRISE: scratch to reveal -->
+<section id="surprise" class="tint">
+  <div class="wrap narrow center">
+    <p class="eyebrow reveal" data-i18n="eb_scratch">A Little Surprise</p>
+    <h2 class="title reveal" data-i18n="t_scratch">Scratch to Reveal</h2>
+    <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="scratch reveal" id="scratch">
+      <div class="scratch-under" id="scratchUnder"></div>
+      <canvas id="scratchCanvas" aria-label="Scratch card"></canvas>
+    </div>
+    <p class="scratch-hint" id="scratchHint"></p>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="dark">
+  <div class="pattern-bg"></div>
+  <div class="wrap narrow center">
+    <p class="eyebrow light reveal" id="cdLabel">Counting down</p>
+    <div class="cd-grid reveal" id="cdGrid">
+      <div class="cd"><span id="cd-d">00</span><small data-i18n="days">Days</small></div>
+      <div class="cd"><span id="cd-h">00</span><small data-i18n="hours">Hours</small></div>
+      <div class="cd"><span id="cd-m">00</span><small data-i18n="mins">Minutes</small></div>
+      <div class="cd"><span id="cd-s">00</span><small data-i18n="secs">Seconds</small></div>
+    </div>
+    <p class="cd-done" id="cdDone" hidden>Alhamdulillah — the celebration has begun!</p>
+  </div>
+</section>
+
+<!-- MOMENTS: blessings carousel -->
+<section id="moments" class="paper">
+  <div class="wrap narrow center">
+    <p class="eyebrow reveal" data-i18n="eb_moments">Moments to Cherish</p>
+    <h2 class="title reveal" data-i18n="t_moments">Our Blessings</h2>
+    <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="carousel reveal" id="carousel">
+      <div class="car-track" id="carTrack"></div>
+      <div class="car-dots" id="carDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section id="programme" class="paper">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-i18n="eb_programme">Programme</p>
+    <h2 class="title reveal" data-i18n="t_programme">Days of Celebration</h2>
+    <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="events" id="events"></div>
+  </div>
+</section>
+
+<!-- VENUES -->
+<section id="venues" class="tint">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-i18n="eb_venues">Location</p>
+    <h2 class="title reveal" data-i18n="t_venues">Where to Find Us</h2>
+    <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="venue-grid" id="venueGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY (shown only if photos are added in config.js) -->
+<section id="gallery" class="paper" hidden>
+  <div class="wrap">
+    <p class="eyebrow reveal">Moments</p>
+    <h2 class="title reveal">Our Story in Pictures</h2>
+    <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- WISHES / RSVP FORM -->
+<section id="wishes" class="paper">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal" data-i18n="eb_wishes">Your Blessings</p>
+    <h2 class="title reveal" data-i18n="t_wishes">Send Us a Message</h2>
+    <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="lead reveal" id="guestMessage"></p>
+
+    <form class="form-card reveal" id="wishForm" novalidate>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true">
+      <div class="field">
+        <label for="fName" data-i18n="f_name">Your name</label>
+        <input id="fName" name="name" type="text" required autocomplete="name" placeholder="Full name">
+      </div>
+      <div class="field">
+        <label for="fEmail" data-i18n="f_email">Email <em>(optional, so we can reply)</em></label>
+        <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+      </div>
+      <fieldset class="field">
+        <legend data-i18n="f_attend">Will you be joining us?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attending" value="Joyfully attending" required><span>Joyfully attending</span></label>
+          <label class="choice"><input type="radio" name="attending" value="Will try my best"><span>Will try my best</span></label>
+          <label class="choice"><input type="radio" name="attending" value="Sorry, can't make it"><span>Sorry, can’t make it</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field" id="eventPicks" hidden>
+        <legend data-i18n="f_events">Which celebrations?</legend>
+        <div class="choices" id="eventChecks"></div>
+      </fieldset>
+      <div class="field" id="guestCountWrap" hidden>
+        <label for="fGuests" data-i18n="f_guests">Number of guests (including you)</label>
+        <select id="fGuests" name="guests"></select>
+      </div>
+      <div class="field">
+        <label for="fMsg" data-i18n="f_msg">Your wishes</label>
+        <textarea id="fMsg" name="message" rows="4" placeholder="Write your wishes and duas…"></textarea>
+      </div>
+      <button class="btn primary block" id="sendBtn" type="submit" data-i18n="send">Send Message</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- COMPLIMENTS + FOOTER -->
+<footer id="footer" class="dark">
+  <div class="pattern-bg"></div>
+  <div class="wrap narrow center">
+    <img class="foot-mono" id="footMono" src="monogram.png" alt="">
+    <p class="foot-h" data-i18n="compliments">With Best Compliments From</p>
+    <p class="foot-text" id="footHosts"></p>
+    <div class="ornament light" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="foot-h">RSVP</p>
+    <p class="foot-text" id="footRsvp"></p>
+    <div class="share" id="shareRow">
+      <a class="btn ghost" id="waShare" target="_blank" rel="noopener" data-i18n="share_wa">Share on WhatsApp</a>
+      <button class="btn ghost" id="copyLink" type="button" data-i18n="share_copy">Copy link</button>
+    </div>
+    <p class="foot-names script" id="footNames"></p>
+    <p class="foot-tag" id="footTag"></p>
+  </div>
+</footer>
+
+<button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music" hidden>♪</button>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>
