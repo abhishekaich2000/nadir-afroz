@@ -11,8 +11,8 @@
   --shadow:0 18px 40px rgba(10,51,40,.14);
 }
 *{margin:0; padding:0; box-sizing:border-box;}
-html{scroll-behavior:smooth; scroll-padding-top:70px;}
-body{background:var(--paper); color:var(--ink); font-family:var(--sans); font-weight:300; line-height:1.7; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+html{scroll-behavior:smooth; scroll-padding-top:70px; overflow-x:clip; max-width:100%;}
+body{max-width:100%; background:var(--paper); color:var(--ink); font-family:var(--sans); font-weight:300; line-height:1.7; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
 body.locked{overflow:hidden;}
 img{max-width:100%; display:block;}
 a{color:inherit;}
@@ -312,3 +312,8 @@ body:not(.locked) .arch-inner > *:nth-child(8){animation-delay:1s;}
 .topbar:not(.scrolled) .links a,
 .topbar:not(.scrolled) .pill-btn{color:#fff; text-shadow:0 1px 8px rgba(40,10,40,.35);}
 .topbar:not(.scrolled) .pill-btn{border-color:rgba(255,255,255,.7);}
+
+/* No sideways slide-in on phones (it pushed cards past the screen edge) */
+@media (max-width:720px){
+  .event.reveal:nth-child(odd):not(.in), .event.reveal:nth-child(even):not(.in){transform:translate(0,24px);}
+}
