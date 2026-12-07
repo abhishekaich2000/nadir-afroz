@@ -231,19 +231,10 @@
       var att = form.querySelector('input[name=attending]:checked');
       if (!name || !att) { status.className = 'form-status err'; status.textContent = 'Please add your name and tell us if you can join.'; return; }
       var picked = $$('input[name=event]:checked', form).map(function (i) { return i.value; });
-      var data = {
-        name: name,
-        email: $('#fEmail').value.trim() || '(not given)',
-        attending: att.value,
-        celebrations: picked.length ? picked.join(', ') : '(not specified)',
-        guests: $('#fGuests').value,
-        message: $('#fMsg').value.trim() || '(no message)',
-        _subject: (C.form && C.form.subject) || 'New wedding wish',
-        _template: 'table', _captcha: 'false', _honey: form.querySelector('[name=_honey]').value
-      };
-      if ($('#fEmail').value.trim()) data._replyto = $('#fEmail').value.trim();
-      var mailBody = Object.keys(data).filter(function (k) { return k[0] !== '_'; }).map(function (k) { return k + ': ' + data[k]; }).join('\n');
-      var mailto = configured ? 'mailto:' + C.email + '?subject=' + enc(data._subject) + '&body=' + enc(mailBody) : null;
+      var wish = $('#fMsg').value.trim() || 'Congratulations, ' + couple.first + ' & ' + couple.second + '! May Allah bless your union with love and barakah.';
+      var subject = 'Wishes from ' + name + ' \u2013 ' + att.value;
+      var mailBody = wish + '\n\n\u2014 ' + name;
+      var mailto = configured ? 'mailto:' + C.email + '?subject=' + enc(subject) + '&body=' + enc(mailBody) : null;
       var fail = function () {
         status.className = 'form-status err'; status.textContent = '';
         status.append('Sorry, that didn\u2019t go through. ');
