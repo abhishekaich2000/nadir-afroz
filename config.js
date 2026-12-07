@@ -41,7 +41,8 @@ window.INVITE = {
     name: "Mrs. Rehana Siddique",
     relation: "W/o Late Md. Kalam Siddique",
     complimentsAddress: ["“Akash Apartment”", "55/A Harekrishna Konar Road (Beniapukur)", "Kolkata-700014"],
-    rsvpLine: "All Relatives & Friends"
+    rsvpLine: "All Relatives & Friends",
+    phone: "9330372028"
   },
 
   /* ---------- Wording ---------- */
@@ -155,7 +156,7 @@ window.INVITE = {
      3. FormSubmit emails you an activation link — click it. Done.
      (Optional: after activating, replace the address with the private
       random code FormSubmit gives you, so your email isn't visible.) */
-  email: "YOUR_EMAIL@gmail.com",
+  email: "mdbadiuddinnadir@gmail.com",
   form: {
     subject: "New wish for Nadir & Afroz's wedding 💌",
     maxGuests: 6

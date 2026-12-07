@@ -77,6 +77,10 @@
   setText('guestMessage', T.guestMessage);
   setText('footNames', couple.first + ' weds ' + couple.second);
   setText('footRsvp', hosts.rsvpLine);
+  if (hosts.phone) {
+    var fr = $('#footRsvp');
+    fr.append(h('br'), h('a', { href: 'tel:+91' + hosts.phone, style: 'color:inherit', text: hosts.phone }));
+  }
   var fh = $('#footHosts');
   fh.append(hosts.name, h('br'), '& ' + hosts.relation.replace(/^W\/o\s*/i, ''));
   (hosts.complimentsAddress || []).forEach(function (l) { fh.append(h('br'), l); });
