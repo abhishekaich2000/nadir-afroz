@@ -301,6 +301,7 @@ body:not(.locked) .arch-inner > *:nth-child(8){animation-delay:1s;}
 
 /* Warm touches */
 .invite-card{background:linear-gradient(180deg, #fff, color-mix(in srgb, var(--accent) 7%, #fff));}
+.foot-bismillah{display:block; width:clamp(220px,60vw,320px); height:auto; margin:34px auto 0;}
 .foot-tag{margin-top:14px; font-family:var(--serif); font-style:italic; font-size:19px; color:#f4efe2; opacity:.85;}
 .btn.primary{box-shadow:0 8px 20px color-mix(in srgb, var(--primary) 30%, transparent);}
 .event-actions .btn, .btn{position:relative; overflow:hidden;}
