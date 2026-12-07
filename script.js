@@ -242,9 +242,13 @@
         btn.disabled = false;
       };
       if (!configured) { console.warn('Set your Gmail in config.js (email) to receive messages.'); fail(); return; }
-      status.className = 'form-status ok';
-      status.textContent = 'Opening your email app\u2026 please press Send there to deliver your message. 💌';
-      window.location.href = mailto;
+      var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(C.email) + '&su=' + enc(subject) + '&body=' + enc(mailBody);
+      status.className = 'form-status ok'; status.textContent = '';
+      status.append('Opening your email app\u2026 press Send there to deliver your message. \uD83D\uDC8C ',
+        h('br'), 'Didn\u2019t open? ',
+        h('a', { href: mailto, text: 'Tap here' }), ' or ',
+        h('a', { href: gmail, target: '_blank', rel: 'noopener', text: 'open in Gmail' }), '.');
+      var a = h('a', { href: mailto }); document.body.appendChild(a); a.click(); a.remove();
     });
   }
 
