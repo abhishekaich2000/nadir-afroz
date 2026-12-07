@@ -205,7 +205,7 @@
     var timer = setInterval(tick, 1000); tick();
   }
 
-  /* ---------- Message form → Gmail via FormSubmit ---------- */
+  /* ---------- Message form → opens guest's email app (mailto) ---------- */
   var form = $('#wishForm');
   if (F.rsvpForm === false) { $('#wishes').hidden = true; $('a[href="#wishes"]').hidden = true; }
   else {
@@ -251,15 +251,9 @@
         btn.disabled = false;
       };
       if (!configured) { console.warn('Set your Gmail in config.js (email) to receive messages.'); fail(); return; }
-      btn.disabled = true; status.textContent = 'Sending…';
-      fetch('https://formsubmit.co/ajax/' + enc(C.email), {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        if (j && (j.success === true || j.success === 'true')) {
-          form.classList.add('sent'); status.className = 'form-status ok';
-          status.textContent = 'Jazak Allah Khair, ' + name.split(' ')[0] + '! Your message has reached us with love. 💌';
-        } else fail();
-      }).catch(fail);
+      status.className = 'form-status ok';
+      status.textContent = 'Opening your email app\u2026 please press Send there to deliver your message. 💌';
+      window.location.href = mailto;
     });
   }
 
